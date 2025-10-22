@@ -2,83 +2,190 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <title>ganfi finance | Recuperador Tributário</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPED Análise - Recuperação Tributária</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Análise SPED Fiscal</h1>
-            <div class="upload-section">
-                <label for="sped-file" class="upload-button">
-                    Enviar Arquivo SPED
-                    <input type="file" id="sped-file" accept=".txt">
-                </label>
+    <div class="app-shell">
+        <header class="top-bar">
+            <div class="brand">
+                <span class="brand-accent"></span>
+                <h1>Recuperador Tributário</h1>
+            </div>
+            <div class="session-info">
+                <div class="badge">SPED Monitorado: <strong>Out/2025</strong></div>
+                <div class="badge">Status: <span class="status-live">Operando</span></div>
             </div>
         </header>
 
-        <main>
-            <div class="dashboard">
-                <div class="summary-card">
-                    <h2>Potencial de Recuperação</h2>
-                    <div class="amount">R$ 1.234.567,89</div>
-                    <div class="progress-bar">
-                        <div class="progress" style="width: 75%"></div>
+        <main class="content">
+            <section class="upload-panel floating">
+                <div class="panel-header">
+                    <h2>Envio do SPED Fiscal</h2>
+                    <button class="ghost-btn">Histórico</button>
+                </div>
+                <div class="upload-body">
+                    <label class="upload-drop" for="spedUpload">
+                        <input id="spedUpload" type="file" accept=".txt,.csv,.xml" hidden>
+                        <div class="upload-icon">&#8682;</div>
+                        <p>Arraste e solte a tabela do SPED ou <span>clique para procurar</span></p>
+                        <small>Formatos aceitos: TXT, CSV, XML</small>
+                    </label>
+                    <div class="upload-meta">
+                        <div>
+                            <p class="meta-title">Último processamento</p>
+                            <p class="meta-value">21/10/2025 22:14</p>
+                        </div>
+                        <div>
+                            <p class="meta-title">Empresas monitoradas</p>
+                            <p class="meta-value">12 matrizes / 38 filiais</p>
+                        </div>
+                        <div>
+                            <p class="meta-title">Novas oportunidades</p>
+                            <p class="meta-value highlight">+8 casos</p>
+                        </div>
                     </div>
                 </div>
+            </section>
 
-                <div class="charts-container">
-                    <div class="chart">
-                        <h3>Distribuição por Tipo</h3>
-                        <canvas id="distributionChart"></canvas>
+            <section class="metrics-grid">
+                <article class="metric-card floating" data-color="blue">
+                    <h3>Créditos identificados</h3>
+                    <p class="value" id="metricCredits"></p>
+                    <p class="spark-label">Variação semanal</p>
+                    <canvas id="sparklineCredits" width="180" height="40"></canvas>
+                </article>
+                <article class="metric-card floating" data-color="purple">
+                    <h3>Recuperação potencial</h3>
+                    <p class="value" id="metricPotential"></p>
+                    <p class="spark-label">Cobertura por UF</p>
+                    <div class="progress-group">
+                        <div class="progress-bar" data-label="SP" data-value="78"></div>
+                        <div class="progress-bar" data-label="RJ" data-value="61"></div>
+                        <div class="progress-bar" data-label="MG" data-value="55"></div>
                     </div>
-                    <div class="chart">
-                        <h3>Evolução Mensal</h3>
-                        <canvas id="evolutionChart"></canvas>
+                </article>
+                <article class="metric-card floating" data-color="green">
+                    <h3>Compliance</h3>
+                    <p class="value" id="metricCompliance"></p>
+                    <p class="spark-label">Aderência fiscal</p>
+                    <canvas id="sparklineCompliance" width="180" height="40"></canvas>
+                </article>
+                <article class="metric-card floating" data-color="orange">
+                    <h3>Economia estimada</h3>
+                    <p class="value" id="metricSavings"></p>
+                    <p class="spark-label">Meta anual</p>
+                    <div class="target-line">
+                        <span class="target-fill" data-progress="64"></span>
+                        <span class="target-marker">64%</span>
                     </div>
-                </div>
+                </article>
+            </section>
 
-                <div class="notifications">
-                    <h2>Oportunidades de Recuperação</h2>
-                    <div class="notification-card alert">
-                        <h4>Crédito de ICMS</h4>
-                        <p>Identificamos R$ 456.789,00 em créditos não aproveitados de ICMS em operações interestaduais.</p>
-                    </div>
-                    <div class="notification-card warning">
-                        <h4>PIS/COFINS</h4>
-                        <p>Possibilidade de recuperação de R$ 234.567,00 em créditos extemporâneos de PIS/COFINS.</p>
-                    </div>
-                    <div class="notification-card info">
-                        <h4>Benefícios Fiscais</h4>
-                        <p>Sua empresa pode se beneficiar de incentivos fiscais no valor estimado de R$ 123.456,00.</p>
-                    </div>
+            <section class="analytics-grid">
+                <div class="chart-card floating">
+                    <header>
+                        <h3>Fluxo de créditos por período</h3>
+                        <span class="tag">Atualizado a cada 30s</span>
+                    </header>
+                    <canvas id="lineChart"></canvas>
                 </div>
-            </div>
+                <div class="chart-card floating">
+                    <header>
+                        <h3>Recuperações por categoria</h3>
+                        <span class="tag">Base SPED 2025</span>
+                    </header>
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="chart-card floating">
+                    <header>
+                        <h3>Distribuição por regime tributário</h3>
+                        <span class="tag">Mockup</span>
+                    </header>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </section>
 
-            <div class="chat-container">
-                <div class="chat-header">
-                    <h3>Assistente Fiscal</h3>
+            <section class="alerts-section">
+                <div class="alerts-panel floating">
+                    <header>
+                        <h3>Avisos de Recuperação</h3>
+                        <span class="tag">8 novas</span>
+                    </header>
+                    <ul class="alert-list" id="alertList"></ul>
                 </div>
-                <div class="chat-messages" id="chat-messages">
-                    <div class="message assistant">
-                        <p>Olá! Analisei seu SPED Fiscal e identifiquei algumas oportunidades. Como posso ajudar?</p>
+            </section>
+
+            <section class="rate-dynamics floating">
+                <header class="rate-header">
+                    <div>
+                        <h3>Dinâmica de Alíquotas Efetivas</h3>
+                        <p class="rate-caption">Simulação combinada para contratos com incentivo fiscal e parcerias de fornecimento</p>
                     </div>
-                    <div class="message user">
-                        <p>Pode me explicar mais sobre os créditos de ICMS?</p>
+                    <span class="tag">Modelo MVP</span>
+                </header>
+                <div class="rate-summary">
+                    <div class="rate-term">
+                        <span class="rate-label">Alíquota padrão</span>
+                        <span class="rate-value" id="rateBase"></span>
                     </div>
-                    <div class="message assistant">
-                        <p>Claro! Encontrei operações interestaduais onde há créditos acumulados não utilizados. Especificamente, nas notas fiscais de janeiro/2025, existem R$ 456.789,00 em créditos que podem ser recuperados através de...</p>
+                    <div class="rate-operator">+</div>
+                    <div class="rate-term">
+                        <span class="rate-label">Redução contratual</span>
+                        <span class="rate-value" id="rateReduction"></span>
+                    </div>
+                    <div class="rate-operator">=</div>
+                    <div class="rate-result">
+                        <span class="rate-label">Alíquota efetiva projetada</span>
+                        <span class="rate-value highlight" id="rateEffective"></span>
                     </div>
                 </div>
-                <div class="chat-input">
-                    <input type="text" id="user-input" placeholder="Digite sua mensagem...">
-                    <button id="send-message">Enviar</button>
+                <div class="rate-details">
+                    <div>
+                        <p class="rate-metric-title">Segmento</p>
+                        <p class="rate-metric-value">Indústria eletroeletrônica · Matriz SP</p>
+                    </div>
+                    <div>
+                        <p class="rate-metric-title">Parceria ativa</p>
+                        <p class="rate-metric-value">Consórcio GreenGrid · Incentivo ICMS Energia</p>
+                    </div>
+                    <div>
+                        <p class="rate-metric-title">Impacto em 12 meses</p>
+                        <p class="rate-metric-value highlight">R$ 612.800,00</p>
+                    </div>
                 </div>
-            </div>
+            </section>
         </main>
+
+        <footer class="footer">
+            <div class="footer-brand">ganfi finance</div>
+            <p class="footer-text">Soluções executivas para gestão fiscal inteligente</p>
+        </footer>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <button class="chat-toggle" id="chatToggle" aria-controls="chatModal" aria-expanded="false">
+        <span class="chat-toggle-icon">AI</span>
+        <span class="chat-toggle-label">ganfi AI</span>
+    </button>
+
+    <div class="chat-modal hidden" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+        <div class="chat-overlay" id="chatOverlay"></div>
+        <div class="chat-window floating">
+            <header class="chat-window-header">
+                <div>
+                    <h3 id="chatTitle">Assistente ganfi AI</h3>
+                    <span class="chat-status">Online · Resposta média 3s</span>
+                </div>
+                <button type="button" class="chat-close" id="chatClose" aria-label="Fechar chat">&times;</button>
+            </header>
+            <div class="chat-body" id="chatBody"></div>
+            <form class="chat-input" id="chatForm">
+                <input type="text" placeholder="Escreva sua pergunta..." disabled>
+                <button type="submit" disabled>Enviar</button>
+            </form>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
