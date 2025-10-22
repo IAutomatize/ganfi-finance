@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPED Análise - Recuperação Tributária</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Análise SPED Fiscal</h1>
+            <div class="upload-section">
+                <label for="sped-file" class="upload-button">
+                    Enviar Arquivo SPED
+                    <input type="file" id="sped-file" accept=".txt">
+                </label>
+            </div>
+        </header>
+
+        <main>
+            <div class="dashboard">
+                <div class="summary-card">
+                    <h2>Potencial de Recuperação</h2>
+                    <div class="amount">R$ 1.234.567,89</div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart">
+                        <h3>Distribuição por Tipo</h3>
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                    <div class="chart">
+                        <h3>Evolução Mensal</h3>
+                        <canvas id="evolutionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="notifications">
+                    <h2>Oportunidades de Recuperação</h2>
+                    <div class="notification-card alert">
+                        <h4>Crédito de ICMS</h4>
+                        <p>Identificamos R$ 456.789,00 em créditos não aproveitados de ICMS em operações interestaduais.</p>
+                    </div>
+                    <div class="notification-card warning">
+                        <h4>PIS/COFINS</h4>
+                        <p>Possibilidade de recuperação de R$ 234.567,00 em créditos extemporâneos de PIS/COFINS.</p>
+                    </div>
+                    <div class="notification-card info">
+                        <h4>Benefícios Fiscais</h4>
+                        <p>Sua empresa pode se beneficiar de incentivos fiscais no valor estimado de R$ 123.456,00.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>Assistente Fiscal</h3>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message assistant">
+                        <p>Olá! Analisei seu SPED Fiscal e identifiquei algumas oportunidades. Como posso ajudar?</p>
+                    </div>
+                    <div class="message user">
+                        <p>Pode me explicar mais sobre os créditos de ICMS?</p>
+                    </div>
+                    <div class="message assistant">
+                        <p>Claro! Encontrei operações interestaduais onde há créditos acumulados não utilizados. Especificamente, nas notas fiscais de janeiro/2025, existem R$ 456.789,00 em créditos que podem ser recuperados através de...</p>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="Digite sua mensagem...">
+                    <button id="send-message">Enviar</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
